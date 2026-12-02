@@ -1,0 +1,10 @@
+for t in 0x0806 0x0800; do
+  sudo ovs-ofctl add-flow s1 dl_type=$t,nw_dst=10.0.0.1,action=output:1
+  sudo ovs-ofctl add-flow s1 dl_type=$t,nw_dst=10.0.0.2,action=output:2
+  sudo ovs-ofctl add-flow s1 dl_type=$t,nw_dst=10.0.0.3,action=output:3
+  sudo ovs-ofctl add-flow s1 dl_type=$t,nw_dst=10.0.0.4,action=output:3
+  sudo ovs-ofctl add-flow s2 dl_type=$t,nw_dst=10.0.0.3,action=output:1
+  sudo ovs-ofctl add-flow s2 dl_type=$t,nw_dst=10.0.0.4,action=output:2
+  sudo ovs-ofctl add-flow s2 dl_type=$t,nw_dst=10.0.0.1,action=output:3
+  sudo ovs-ofctl add-flow s2 dl_type=$t,nw_dst=10.0.0.2,action=output:3
+done
